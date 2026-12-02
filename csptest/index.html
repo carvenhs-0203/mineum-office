@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+<meta name="referrer" content="no-referrer" />
+<!-- 잠금 화면과 복호화 후 페이지가 쓰는 출처만 허용: 인라인 스타일·스크립트(self), Pretendard 웹폰트(cdn.jsdelivr.net), 페이지 내 이미지(self). 외부 전송(connect)은 폰트 CDN 외 차단. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'" />
+<meta name="theme-color" content="#0d1117" />
+<title>민음 비서실</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg2: #151b24;
+    --card: rgba(255, 255, 255, 0.045);
+    --line: rgba(255, 255, 255, 0.10);
+    --ink: #e8eef7;
+    --sub: #93a1b5;
+    --muted: #6b7a8f;
+    --accent: #6ea8fe;
+    --accent2: #5ee0c0;
+    --danger: #ff7b72;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(90% 55% at 50% -10%, #1b2636 0%, rgba(27, 38, 54, 0) 62%),
+      radial-gradient(70% 45% at 50% 110%, #101a24 0%, rgba(16, 26, 36, 0) 65%),
+      var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard',
+      'Malgun Gothic', 'Segoe UI', Roboto, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 18px calc(24px + env(safe-area-inset-bottom));
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { width: 100%; max-width: 372px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 30px 24px 24px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  .icon {
+    width: 54px; height: 54px;
+    margin: 0 auto 18px;
+    border-radius: 17px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 25px;
+    background: linear-gradient(150deg, rgba(110, 168, 254, 0.22), rgba(94, 224, 192, 0.14));
+    border: 1px solid rgba(110, 168, 254, 0.30);
+    box-shadow: 0 10px 26px rgba(60, 120, 220, 0.20);
+  }
+  h1 {
+    margin: 0 0 7px;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-align: center;
+  }
+  .sub {
+    margin: 0 0 22px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--sub);
+    text-align: center;
+  }
+  form { margin: 0; }
+  input[type="password"], input[type="text"] {
+    width: 100%;
+    padding: 14px 15px;
+    font-size: 16px;
+    font-family: inherit;
+    color: var(--ink);
+    background: rgba(6, 10, 16, 0.62);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    outline: none;
+    transition: border-color .16s ease, box-shadow .16s ease;
+  }
+  input::placeholder { color: var(--muted); }
+  input:focus {
+    border-color: rgba(110, 168, 254, 0.75);
+    box-shadow: 0 0 0 4px rgba(110, 168, 254, 0.14);
+  }
+  .remember {
+    display: flex; align-items: center; gap: 8px;
+    margin: 13px 2px 18px;
+    font-size: 12.5px;
+    color: var(--sub);
+    cursor: pointer;
+    user-select: none;
+  }
+  .remember input {
+    width: 16px; height: 16px;
+    accent-color: var(--accent);
+    margin: 0;
+    cursor: pointer;
+  }
+  button {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    font-family: inherit;
+    color: #06121f;
+    background: linear-gradient(140deg, #8db9ff, #5ee0c0);
+    border: 0;
+    border-radius: 13px;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(80, 150, 220, 0.25);
+    transition: transform .12s ease, filter .16s ease, opacity .16s ease;
+  }
+  button:hover { filter: brightness(1.06); }
+  button:active { transform: scale(0.985); }
+  button:disabled { opacity: 0.6; cursor: default; transform: none; }
+  .msg {
+    min-height: 18px;
+    margin: 13px 2px 0;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--danger);
+    text-align: center;
+  }
+  .foot {
+    margin: 16px 0 0;
+    font-size: 11.5px;
+    color: var(--muted);
+    text-align: center;
+    letter-spacing: 0.01em;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="icon" aria-hidden="true">🔒</div>
+    <h1>민음 비서실</h1>
+    <p class="sub">비밀번호를 입력해 주세요</p>
+    <form id="lock-form" autocomplete="off" novalidate>
+      <input id="pw" type="password" placeholder="비밀번호" autocomplete="current-password"
+             autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" />
+      <label class="remember">
+        <input id="remember" type="checkbox" checked />
+        <span>이 기기에서 잠금 기억하기</span>
+      </label>
+      <button id="open" type="submit">열기</button>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+  <p class="foot">비서실 내용은 암호화되어 저장되어 있습니다.</p>
+</div>
+<noscript>
+  <p style="color:#93a1b5;font-size:13px;text-align:center">이 페이지를 열려면 브라우저에서 자바스크립트를 켜 주세요.</p>
+</noscript>
+<script id="payload" type="application/json">{"v":1,"kdf":"PBKDF2-HMAC-SHA256","iter":200000,"cipher":"AES-256-GCM","salt":"7CIpKGE2KsPFU1eYNGQ7FQ==","iv":"kR+GJrj/vULxOfLL","ct":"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"}</script>
+<script>
+(function () {
+  'use strict';
+  var STORE_KEY = 'mineum_office_pw';
+  var msgEl = document.getElementById('msg');
+  var pwEl = document.getElementById('pw');
+  var btn = document.getElementById('open');
+  var form = document.getElementById('lock-form');
+  var rememberEl = document.getElementById('remember');
+
+  var P = JSON.parse(document.getElementById('payload').textContent);
+  var enc = new TextEncoder();
+
+  function b64ToBytes(s) {
+    var bin = atob(s);
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  var SALT = b64ToBytes(P.salt);
+  var IV = b64ToBytes(P.iv);
+  var CT = b64ToBytes(P.ct);
+
+  function deriveKey(pw) {
+    return crypto.subtle
+      .importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveKey'])
+      .then(function (base) {
+        return crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: SALT, iterations: P.iter, hash: 'SHA-256' },
+          base,
+          { name: 'AES-GCM', length: 256 },
+          false,
+          ['decrypt']
+        );
+      });
+  }
+
+  function decryptToHtml(pw) {
+    return deriveKey(pw)
+      .then(function (key) {
+        return crypto.subtle.decrypt({ name: 'AES-GCM', iv: IV }, key, CT);
+      })
+      .then(function (buf) {
+        return new TextDecoder('utf-8').decode(buf);
+      });
+  }
+
+  function storedPassword() {
+    try { return localStorage.getItem(STORE_KEY); } catch (e) { return null; }
+  }
+  function clearStored() {
+    try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+  }
+  function setBusy(on) {
+    btn.disabled = on;
+    btn.textContent = on ? '여는 중…' : '열기';
+  }
+  function render(html) {
+    document.open();
+    document.write(html);
+    document.close();
+  }
+
+  function attempt(pw) {
+    setBusy(true);
+    msgEl.textContent = '';
+    // 한글 비밀번호를 입력기·OS에 따라 다른 유니코드 정규화형(NFC/NFD)으로 입력해도 열리도록
+    // 같은 글자의 정규화형들을 차례로 시도한다.
+    var forms = [pw];
+    if (typeof pw.normalize === 'function') {
+      var variants = [pw.normalize('NFC'), pw.normalize('NFD')];
+      for (var i = 0; i < variants.length; i++) {
+        if (forms.indexOf(variants[i]) < 0) forms.push(variants[i]);
+      }
+    }
+    return tryForms(forms, 0)
+      .then(function (html) {
+        if (rememberEl.checked) {
+          try { localStorage.setItem(STORE_KEY, pw); } catch (e) {}
+        } else {
+          clearStored();
+        }
+        render(html);
+        return true;
+      })
+      .catch(function () {
+        clearStored();
+        setBusy(false);
+        pwEl.value = '';
+        msgEl.textContent = '비밀번호가 맞지 않습니다.';
+        try { pwEl.focus(); } catch (e) {}
+        return false;
+      });
+  }
+
+  function tryForms(forms, i) {
+    if (i >= forms.length) return Promise.reject(new Error('mismatch'));
+    return decryptToHtml(forms[i]).catch(function () {
+      return tryForms(forms, i + 1);
+    });
+  }
+
+  if (!(window.crypto && window.crypto.subtle)) {
+    setBusy(true);
+    msgEl.textContent = '이 페이지는 보안 연결(HTTPS)에서만 열 수 있습니다.';
+    return;
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var v = pwEl.value;
+    if (!v) {
+      msgEl.textContent = '비밀번호를 입력해 주세요.';
+      pwEl.focus();
+      return;
+    }
+    attempt(v);
+  });
+
+  var saved = storedPassword();
+  if (saved) {
+    attempt(saved).then(function (ok) {
+      if (!ok) { try { pwEl.focus(); } catch (e) {} }
+    });
+  } else {
+    try { pwEl.focus(); } catch (e) {}
+  }
+})();
+</script>
+</body>
+</html>
